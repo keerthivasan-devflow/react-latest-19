@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Parcel cache
+.parcel-cache/
+
+# Vite cache
+.vite/
+
+# Environment files
+.env
+.env.*

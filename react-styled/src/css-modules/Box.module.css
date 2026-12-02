@@ -1,0 +1,9 @@
+.wrapper {
+  color: #000;
+  margin: 1em;
+  padding: 0.25em 1em;
+  border: 2px solid #000;
+  border-radius: 3px;
+  background-color: #fff;
+  display: inline-block;
+}
