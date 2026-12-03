@@ -15,18 +15,17 @@ Note: `npm start` is a shorthand command that works only for "start" because it 
 
 ## PART - 3
 
-## JSX
+## Understanding JSX: Syntax, Conventions, and Rendering HTML in React
 
-- JSX is not a part of React; it is not HTML code written in JavaScript.
-- JSX is fundamentally different; it is HTML-Like/XML-Like Syntax.
+- JSX is not a part of React. It is HTML-Like or XML-Like syntax.
 - JSX is developer-friendly.
-- All JSX elements must be properly closed.
-- Some attributes in JSX need to be written in camelCase.
-- Ultimately, JSX should return a single root element.
-- JSX is not understood by browsers, as they can only interpret ES6. In this case, Parcel will transpile the code using the Babel package into actual JavaScript before it reaches the JS engine.
-- If there are multiple lines of JSX code, wrap them in parentheses so Babel can clearly identify where the JSX begins and ends.
-- You can use curly braces within JSX to execute any JavaScript code.
-- Whatever the data passed to curly braces that would be sanitized by JSX. This is how we prevent XSS.
+- Self-closing tags must also be properly closed.
+- Some attributes need to be written in camel case. Exception `aria-* and data-*` attributes keep their standard hyphens.
+- There should be a single root element.
+- If there are multiple lines of JSX code then wrap them in parentheses so Babel can clearly identify where the JSX begins and ends.
+- Use curly braces to inject any valid javaScript expression into your markup. . You cannot put `if/else` statements or `for` loops directly inside {}. Instead, use ternary operators or logical-and operator and array.map() etc.
+- Browsers do not understand JSX directly. Therefore, `parcel` uses `babel` to transpile JSX into regular javascript before the code is executed by the browsers' V8 engine.
+- Any data embedded within JSX curly braces ({}) is automatically escaped by React to prevent the execution of malicious code. This helps protect against Cross-Site Scripting (XSS) attacks.
 
 ## PART - 4
 
@@ -43,7 +42,6 @@ Important Note: Always start the component name with a capital letter; otherwise
 
 ## PART - 5
 
-- Binding data into JSX
 - Is there any difference between rendering a React component using <HeaderComponent /> versus calling it directly as {HeaderComponent()}
 - `<HeaderComponent />`
   - React sees this as a component definition.
@@ -53,10 +51,10 @@ Important Note: Always start the component name with a capital letter; otherwise
   - Handling reconciliation (virtual DOM diffing).
   - Ensuring updates happen correctly when props/state change.
 
-- `{HeaderComponent()} (function call form)`
+- `{HeaderComponent()} (function call)`
   - This is just a plain JavaScript function call.
-  - It executes HeaderComponent immediately and returns whatever JSX/React element the function produces.
-  - React does not treat it as a component:
+  - It executes Header Component immediately and returns whatever JSX or React element the function produces.
+  - React does not treat it as a component.
     - No lifecycle methods.
     - No hooks (calling hooks outside React’s render cycle will throw errors).
     - No reconciliation — React just sees the returned element as static output.

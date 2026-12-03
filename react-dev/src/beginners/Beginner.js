@@ -9,7 +9,7 @@ const Header = React.createElement("div", {}, "Hello World From React");
 
 // Example 3: React Component Using JSX
 // JSX => React Element => Object => when rendered(Object) becomes HTML Element
-const Banner = <div>Banner Component Demonstration - Using JSX</div>;
+const Banner = <div>Banner Component</div>;
 
 // Example 4: How to create siblings elements
 const Container = React.createElement(
@@ -62,7 +62,11 @@ const Fragment = function () {
     React.Fragment,
     null,
     React.createElement("h1", null, "Python"),
-    React.createElement("p", null, "Python is highly an object-oriented language"),
+    React.createElement(
+      "p",
+      null,
+      "Python is highly an object-oriented language",
+    ),
   );
 };
 

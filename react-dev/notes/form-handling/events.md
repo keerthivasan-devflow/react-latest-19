@@ -50,3 +50,21 @@
 - Example
   - Here, the onClick event handler is attached only to the `<section>` element.
   - But because of event bubbling, clicking the `<h2>` or `<p>` also triggers the section's event handler.
+
+## Event Delegation
+
+Event delegation means attaching an event listener to a common parent and handling events from its child elements using event bubbling.
+
+1. Document-level event delegation (React 16)
+   - `document` is the target where the event listener is attached.
+   - When the button is clicked, the click event bubbles up through the DOM.
+   - The event reaches document.
+   - React handles the event there.
+
+2. Root-level event delegation (React 17)
+   - `rootNode` refers to the `div#root` element.
+   - When the button is clicked, the event bubbles up to `div#root`.
+   - React handles the event at the root container itself.
+
+3. Declarative event handling means that wvent handler registration in JSX Elements.
+4. Direct event binding (or Direct event listener attachment). This directly attaches a native browser event listener to an individual DOM element.

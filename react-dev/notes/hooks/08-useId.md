@@ -1,69 +1,40 @@
-## Basic Usage of useId
+## Accessible Rich Internet Applications (ARIA) Attributes
 
-- Keys help React identify which items in a list have changed, been added, or removed.
-- They allow React’s reconciliation algorithm to efficiently update only the necessary DOM nodes.
-- useId should not be used to generate keys in a list. Keys should be generated from your data.
-- useId currently cannot be used in async Server Components.
+These are special attributes used to improve the accessibility of web pages, especially for people who use assistive technologies such as screen readers.
 
-## Why useId is not suitable
+- ARIA attributes improve accessibility – particularly for screen reader users.
+- ARIA attributes do not change the visual appearance of HTML elements.
+- ARIA attributes do not automatically add functionality or behavior to elements. JS may be required to update their states.
+- Prefer semantic HTML elements over adding ARIA attributes unnecessarily.
 
-- useId generates a unique ID every time a component is rendered.
-- This means the ID is not tied to your data, but to the render cycle.
-
-If you use useId for list keys:
-
-1. Keys may change between renders.
-2. React will think items are new and unnecessarily re-render them.
-3. This breaks performance optimizations and can cause subtle bugs.
-
-- useId is meant for accessibility attributes (like linking <label> and <input>), not for list keys.
-
-```html
-<label for="password"> Password: </label>
-<input type="password" id="password" aria-describedby="password-hint" />
-<p id="password-hint" aria-hidden="true">
-  The password should contain at least 18 characters
-</p>
+```js
+aria-hidden="true" or aria-hidden="false"
+aria-expanded="false" or aria-expanded="true"
+aria-checked="true" or aria-checked="false"
+aria-disabled="true" or aria-disabled="false"
+aria-describedby="password-info"
+aria-labelledby="password-info"
+aria-label="password-info"
+// Indicates that an element's content may change dynamically and that screen readers should be notified about those changes.
+aria-live="off" or aria-live="polite" or aria-alive="assertive"
 ```
 
-## Key Takeways
+## Basic Usage of useId()
 
-1. React keys → internal to React, used for list reconciliation.
-2. Cache keys → used for identifying cached data.
-3. DOM IDs → attributes in the HTML, must be unique across the page. useId is designed for this case.
+Note: useId() is meant for accessibility attributes like linking `input` and `label` element.
 
-## -------------------------------------------------------------
+The main advantage of useId() is that it "prevents hydration mismatches" by generating the same unique ID on both the server (during SSR) and the client.
 
-useId is a built-in React Hook that generates unique, stable ID strings. It is primarily used to link HTML accessibility attributes (like htmlFor and id or aria-describedby).
+This should not be used to generate list keys. The list keys should be generated from the data to uniquely identify each item in a list. useId() cannot also be used in async server components. Why is `useId()` not suitable for generating keys in lists?
 
-The main advantage of useId is that it avoids hydration mismatches. It generates the exact same unique ID on the server (during Server-Side Rendering / SSR) as it does on the client, which traditional randomizers (like Math.random()) or global incrementing counters cannot do safely.
+1. useId() generates a unique ID every time a component is rendered.
+2. Keys might change between renders.
+3. React will think items are fresh and unnecessarily re-render them.
+4. This breaks performance optimizations and can cause subtle bugs.
 
-## Basic Usage Example
+## Best Practice – Handling Multiple Related Elements
 
-When you build a reusable component, you want every instance of it to have a completely unique ID so that clicking a label focuses the correct input box.
-
-```jsx
-import { useId } from "react";
-
-function MyTextField({ label }) {
-  // 1. Generate the stable unique ID
-  const id = useId();
-
-  return (
-    <div className="form-group">
-      {/* 2. Link the label and input using the same ID */}
-      <label htmlFor={id}>{label}</label>
-      <input id={id} type="text" />
-    </div>
-  );
-}
-```
-
-If you place <MyTextField label="Username" /> and <MyTextField label="Password" /> on the same page, React automatically generates distinct internal IDs (e.g., :r0: and :r1:) for each instance, preventing element conflicts
-
-## Best Practice: Handling Multiple Related Elements
-
-You do not need to call useId multiple times if a component has several elements. Instead, call it once to generate a base prefix and append suffixes manually:
+You do not need to call useId() multiple times if a component has several elements. Instead, call it once to generate a base prefix and append suffixes manually.
 
 ```jsx
 import { useId } from "react";
@@ -73,7 +44,7 @@ function ContactForm() {
 
   return (
     <form>
-      <label htmlFor={baseId + "-email"}>Email Address</label>
+      <label htmlFor={baseId + "-email"}>Email</label>
       <input id={baseId + "-email"} type="email" />
 
       <label htmlFor={baseId + "-phone"}>Phone Number</label>
@@ -82,9 +53,3 @@ function ContactForm() {
   );
 }
 ```
-
-## Critical Pitfalls & Anti-Patterns
-
-• Never use useId to generate keys in a list: React key attributes must be generated from your underlying data source (like a database ID). Using useId for list items hurts rendering performance and can cause bugs when data changes.
-• Do not use it as a CSS selector: The string strings generated by useId contain colons or special tokens (e.g., :r0:) which are illegal or require complex escaping in standard CSS queries.
-• Do not use it for data storage: It is purely a layout/accessibility aid, not an identifier for your state or database models

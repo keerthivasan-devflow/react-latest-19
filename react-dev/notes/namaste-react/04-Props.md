@@ -50,8 +50,3 @@ Approach 2:
 <RestaurantCard restaurants={restaurants.data.cards[4].card.card.gridElements.infoWithStyle.restaurants[1]} />
 <RestaurantCard restaurants={restaurants.data.cards[4].card.card.gridElements.infoWithStyle.restaurants[2]} />
 ```
-
-- Boilerplate code
-- Duplicating a component with props.
-- Create a JSON file, pass it as a prop, and render it using indexing.
-- Use the array.map() method to simplify the process.

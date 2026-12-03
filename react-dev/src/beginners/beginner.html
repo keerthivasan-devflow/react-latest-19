@@ -3,7 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="../index.css" />
     <title>React Fundamentals</title>
   </head>
   <body>
@@ -16,25 +15,27 @@
       src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
     ></script>
 
-    <!-- Example 1: Write a Hello World - Plain HTML Elements -->
-    <div id="sub-domain">
-      <h1>Hello World From Plain HTML Elements</h1>
+    <!-- Example 1: Write a Hello World using plain HTML Elements -->
+    <div id="container">
+      <h1>Hello World (HTML)</h1>
     </div>
 
-    <!-- Example 2: Write a Hello World - Javascript -->
+    <!-- Example 2: Write a Hello World usin Javascript -->
     <script>
-      let heading = document.createElement("h1");
-      heading.textContent = "Hello World From Javascript";
+      let h1 = document.createElement("h1");
+      h1.textContent = "Hello World (Javascript)";
 
-      let rootElement = document.getElementById("sub-domain");
-      rootElement.appendChild(heading);
+      let container = document.getElementById("container");
+      container.appendChild(h1);
     </script>
 
-    <!-- Example 3: Write a Hello World - React -->
+    <!-- Example 3: Write a Hello World using React Library -->
     <script>
-      const header = React.createElement("h1", {}, "Hello World From React");
-      const root = ReactDOM.createRoot(document.getElementById("sub-domain"));
-      root.render(header);
+      const h2 = React.createElement("h2", {}, "Hello World (React)");
+      const root = ReactDOM.createRoot(document.getElementById("container"));
+      root.render(h2);
     </script>
+
+    <!-- <script type="module" src="beginner.js"></script> -->
   </body>
 </html>

@@ -1,12 +1,15 @@
 ## 1. Shallow Comparison
 
-- Shallow comparison checks whether two values are equal at the first level.
-- For primitive values, it compares the actual values.
+- For primitive values, it compares their actual values.
 - For objects and arrays, it compares their references (memory addresses), not their internal properties or elements.
 
 ## 2. Deep Comparison
 
-- Deep comparison checks the actual contents of two objects or arrays, including their nested properties and values.
+- This checks the actual contents of objects and arrays, including their nested properties. It recursively compares the values at every level instead of comparing only references.
+
+1. React.memo() and Pure Component
+2. Hooks (useEffect, useMemo, useCallback)
+3. State Updates (useState)
 
 ## React.memo()
 
@@ -20,14 +23,7 @@ React.memo() is a higher-order component (HOC) used to optimize performance by s
 1. Functions - Wrap functions passed as props in a useCallback hook to preserve their reference.
 2. Objects or Arrays - Wrap them in a useMemo hook in the parent component before passing them down.
 
-## Points to remember
-
-- React uses always shallow comparison in certain optimization mechanisms.
-  1. React.memo() – Shallowly compares previous and next props by default.
-  2. PureComponent – Shallowly compares props and state.
-  3. useMemo(), useCallback or useEffect() – Compares dependencies using Object.is().
-
-## So, remember it this way
+## A fundamental difference between memo() vs useMemo() vs useCallback
 
 - React.memo() → Memoizes a component.
 - useMemo() → Memoizes a calculated value.

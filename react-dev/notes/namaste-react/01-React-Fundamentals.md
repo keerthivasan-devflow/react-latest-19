@@ -1,33 +1,22 @@
 ## PART - 1
 
-1. How to write a "Hello World" program using pure HTML?
-2. How to write a "Hello World" program using JavaScript? (using DOM API)
+1. How to write a "Hello World" program using Pure HTML?
+2. How to write a "Hello World" program using JavaScript?
 3. How to write a "Hello World" program using React?
-   - Everything about Content Delivery Network (CDN) links:
-     1. What are the two types of links available for React? - `react.development.js` and `react-dom.development.js`
-     2. Why can't we merge these two files into one?
-     3. What are the advantages and disadvantages of using a Content Delivery Networks?
-     4. What is the purpose of the `crossorigin` attribute?
+4. Integrating React into project via Content Delivery Network
+   - What are the two types of links available for React? - `react.development.js` and `react-dom.development.js`
+   - Why can't we merge these two files into one?
 
-## Integrating React Into Project Via Content Delivery Network
+## "react.development.js" vs "react-dom.development.js"
 
-- When you import the official CDN links into your project, you gain access to all the resources related to React, allowing you to utilize its full functionality.
+1.  `react.development.js`
+    This is core library and also provides the functionality required to create and manage react components. It also provides hooks concept for functional component later react 16. React creates a react element describing what should be rendered. However, React itself does not directly render this element into the browser DOM.
 
-- After adding the CDN links to your project, open Chrome's Developer Tools, type "React" in the console, and press Enter to experience the power of React. This method confirms that React is properly integrated into your project via CDN.
+2.  `react-dom.development.js`
 
-- The source code available through these CDN links is written by Facebook Developers (specifically for React) and is written in pure Vanilla JavaScript.
+- This file provides the functionality required to render React elements into the browser DOM.
 
-## Why React and ReactDOM are separate links
-
-1.  **`react.development.js` - This file contains the core functionality of react for building components.**
-
-- This is the core library. It provides the ability to define components, manage state, handle hooks, and describe what the UI should look like. But React alone doesn’t know how to render anything to the screen.
-
-2.  **`react-dom.development.js`**
-
-- This is the renderer for the web. It takes the React components you define and actually mounts them into the browser’s DOM. Without ReactDOM, React wouldn’t know how to display your components in the browser.
-
-- In summary, They are separate to follow the separation of concerns: React (`react.development.js`) manages the component logic, while ReactDOM (`react-dom.development.js`) is responsible for taking that logic and updating the real DOM in the browser.
+React separates its core functionality from rendering functionality. This allows the same React core concepts (components, hooks, and state) to be used with different renderers for different environments.
 
 ## PART - 2
 
@@ -69,30 +58,6 @@
 - It walks through the object and builds a virtual DOM tree — an in-memory representation of what the UI should look like.
 - ReactDOM then compares this virtual DOM tree with the actual browser DOM.
 - It creates or updates the necessary real DOM nodes (<div>Hello World From React</div>) and inserts them into the page.
-
-## Crossorigin Attribute
-
-- Refer: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/crossorigin
-
-1. crossorigin attribute
-
-- The crossorigin attribute, valid on the <audio>, <img>, <link>, <script>, and <video> elements.
-- This provides support for CORS, defining how the element handles cross-origin requests.
-- An invalid keyword and an empty string will be handled as the anonymous keyword.
-- Why this rule exists: It ensures predictable behavior: instead of failing or throwing an error, the browser falls back to the safest option (anonymous). This prevents accidental leakage of cookies or authentication data when developers mistype or omit the value.
-
-- When you load a script from different domain, the browser will block certain operations for security reasons unless the server explicitly allows it. Therefore, this controls whether and how the script should be allowed to interact with resources from different origins while respecting security policies like CORS (Cross-Origin Resource Sharing).
-
-- "anonymous" (default) - Request will be made without any credentials
-  If the server responds with a valid CORS header (e.g., Access-Control-Allow-Origin), the script is executed. Otherwise, the browser will block the script.
-- "use-credentials"
-  The server must include the Access-Control-Allow-Credentials header, and the Access-Control-Allow-Origin header must not be set to \* (it must specify a specific domain).
-
-  The credentials are sent along with the request, and the server must respond with the correct CORS headers that allow the use of credentials.
-
-1. Framework vs. Library
-   - React can be applied to specific sections of your website and you can even integrate it into an existing project.
-   - A framework requires that the entire application be built using that framework.
 
 ## Part 5
 

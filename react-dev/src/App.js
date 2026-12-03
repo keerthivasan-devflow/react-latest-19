@@ -10,7 +10,7 @@ const App = () => {
   return (
     <div>
       {/* <Beginner /> */}
-      {/* <React16HookApp /> */}
+      <React16HookApp />
       {/* <React18HookApp /> */}
       {/* <RouterProvider router={appRoutes} /> */}
       {/* <RenderApp /> */}
