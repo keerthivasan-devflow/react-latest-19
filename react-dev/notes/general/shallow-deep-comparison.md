@@ -1,5 +1,7 @@
 ## 1. Shallow Comparison
 
+- https://sharafath.hashnode.dev/shallow-vs-deep-comparison-in-javascript-unlocking-reacts-performance-secrets
+
 - For primitive values, it compares their actual values.
 - For objects and arrays, it compares their references (memory addresses), not their internal properties or elements.
 

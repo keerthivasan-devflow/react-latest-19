@@ -29,3 +29,11 @@ If you’re using <BrowserRouter />, you almost always pair it with <Routes> and
 ## Uncaught Error: useRoutes() may be used only in the context of a <Router> component
 
 React Router’s routing hooks (useRoutes, useNavigate, useLocation, etc.) can only work if there’s a router provider wrapping your component tree
+
+## Types Of Routers
+
+1. SEO → Prefer BrowserRouter for clean URLs.
+2. No server config → Use HashRouter when deploying on static file servers (like GitHub Pages).
+3. Testing → Use MemoryRouter for isolated environments.
+4. SSR → Use StaticRouter for frameworks like Next.js.
+5. Mobile → Use NativeRouter for React Native apps.

@@ -1,6 +1,6 @@
 ## Middlewares
 
-A middleware is a function that sits between dispatching an action and the moment it reaches the reducer. redux-logger logs the previous state, the action, and the next state after the reducer runs.
+A middleware is a function that sits between dispatching an action and the moment it reaches the reducer. A redux-logger logs the previous state, the action, and the next state after the reducer runs.
 
 1. Logging - Prints every action and the resulting state to the console. Helps developers debug state changes clearly.
 2. Asynchronous Operations

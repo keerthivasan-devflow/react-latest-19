@@ -37,3 +37,21 @@ React groups multiple state updates together and performs a single re-render ins
 ## Automatic Batching in React 18 → Extended to Asynchronous Operations
 
 Automatic batching groups multiple state updates into a single re-render, regardless of whether they occur inside an event handlers, setTimeout callbacks, Promise callbacks, or native event handlers.
+
+```js
+// const exampleRoot = createRoot(document.getElementById("root"));
+// exampleRoot.render(<App />);
+
+// setTimeout(() => {
+//   exampleRoot.unmount();
+//   console.log("App unmounted!");
+
+//   try {
+//     exampleRoot.render(<App />);
+//   } catch (err) {
+//     console.log(err);
+//   }
+//   const root = createRoot(document.getElementById("root"));
+//   root.render(<App />);
+// }, 5000);
+```

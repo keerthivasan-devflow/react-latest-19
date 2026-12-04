@@ -42,6 +42,3 @@ Finally, Whenever the store’s state is updated, all parts of the application t
 1. Dynamic values (like user input or different quantities), define mapDispatchToProps to accept arguments.
 
 2. Fixed action (always buy 2 mobiles), hardcode it in mapDispatchToProps and don’t pass arguments in the component.
-
-Redux = manages the state - createStore
-React-Redux = connects that state to React - Provider | Selector | Dispatch | connect
