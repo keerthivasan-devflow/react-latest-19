@@ -17,7 +17,7 @@ const usersSlice = createSlice({
   // we don't need to return anything because extraReducers uses the builder callback to register case reducers.
   extraReducers: (builder) => {
     builder.addCase(fetchUsers.pending, (state) => {
-      state.loading = false;
+      state.loading = true;
     });
 
     builder.addCase(fetchUsers.fulfilled, (state, action) => {

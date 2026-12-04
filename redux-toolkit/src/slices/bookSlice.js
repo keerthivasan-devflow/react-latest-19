@@ -1,9 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { orderCake } from "./cakeSlice.js";
 
-
-// In your code, if you order a cake, one book will be deducted from the book stock. 
-// But if you order a book, no cake will be deducted or gifted by this code.
+// When you order a cake, one book is deducted from the book stock.
+// However, ordering a book does not deduct anything from the cake stock.
 const bookSlice = createSlice({
   name: "book",
   initialState: {
@@ -14,7 +13,8 @@ const bookSlice = createSlice({
     orderBook: (state, action) => {
       const quantity = Number(action.payload);
       if (quantity > state.numberOfBooks) {
-        state.error = "Insufficient Stocks!";
+        state.error = "Insufficient Stocks.";
+        // Note: "return" is needed if you want to stop executing the remaining statements in the reducer when stock is insufficient.
         return;
       }
       state.numberOfBooks = state.numberOfBooks - quantity;

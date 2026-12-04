@@ -41,12 +41,24 @@ By default, action creators generate actions with type and payload properties.
 
 2. Alternatively, instead of providing a function directly — you can provide an object with two properties: reducer and prepare. The value of the `reducer` field should be the case reducer function while the value of the `prepare` field should be the prepare callback function.
 
+## Action Value as Object — orderCake() action example
+
+In Redux Toolkit's prepare callback, the officially supported return properties are:
+
+1. payload – Main data passed to the reducer.
+2. meta – Additional metadata associated with the action.
+3. error – Indicates whether the action represents an error.
+
+You cannot directly add arbitrary top-level properties to the prepared action using the prepare callback. However, you can add any custom properties inside payload or meta.
+
 ## 2. The reducers "creator callback" notation
 
 - Alternatively, the reducers field can be a callback which receives a "create" object. The main benefit of this is that you can create async thunks as part of your slice. The create object you see contains three properties:
   1. create.reducer() — creates a normal reducer and its action.
   2. create.preparedReducer() — creates an action with a prepare callback to customize its payload.
   3. create.asyncThunk() — creates an async thunk for asynchronous operations.
+
+- create.asyncThunk(payloadCreator, lifecycleReducers) where payload creator is an async callback that performs the asynchronous operation.
 
 ## Important Note
 

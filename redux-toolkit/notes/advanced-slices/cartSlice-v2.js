@@ -1,13 +1,6 @@
-// Cart Slice : Handles adding and removing cart items using createReducer() | createAction()
+// Cart Slice: Handles adding and removing cart items using createReducer()
 
-// 1. createAction() creates action creators for you.
-// 2. createReducer() defines how the state changes when those actions are dispatched.
-// 3. addCase() connects each action creator to its corresponding case reducer
-
-import { createAction, createReducer } from "@reduxjs/toolkit";
-
-const addItem = createAction("cart/addItem");
-const removeItem = createAction("cart/removeItem");
+import { createReducer } from "@reduxjs/toolkit";
 
 const initialState = {
   cartItemCount: 0,
@@ -15,10 +8,10 @@ const initialState = {
 
 const cartReducer = createReducer(initialState, (builder) => {
   builder
-    .addCase(addItem, (state) => {
+    .addCase("cart/addItem", (state) => {
       state.cartItemCount += 1;
     })
-    .addCase(removeItem, (state) => {
+    .addCase("cart/removeItem", (state) => {
       state.cartItemCount -= 1;
     });
 });
@@ -26,5 +19,6 @@ const cartReducer = createReducer(initialState, (builder) => {
 export default cartReducer;
 
 // Note: You can directly dispatch the following action creators.
-// 1. dispatch(addItem())
-// 2. dispatch(removeItem())
+// 1. dispatch({ type: 'cart/addItem' }) // cartItemCount: 1
+// 2. dispatch({ type: 'cart/addItem' }) // cartItemCount: 2
+// 3. dispatch({ type: 'cart/removeItem' }) // cartItemCount: 1
