@@ -12,6 +12,7 @@ import InfiniteScrollObserver from "./components/InfiniteScrollObserver";
 import BooksQueryDemo from "./components/BooksQueryDemo";
 import TestDemoPage from "./components/TestDemoPage";
 import ReactQueryPaginationTechnologies from "./duplicates/ReactQueryPaginationTechnologies";
+import ReactPagination from "./duplicates/ReactPagination";
 
 function App() {
   return (
@@ -62,6 +63,7 @@ function App() {
           <Route path="/multiple-fetch" element={<BooksQueryDemo />} />
         </Routes>
       </BrowserRouter>
+      <ReactPagination />
     </>
   );
 }

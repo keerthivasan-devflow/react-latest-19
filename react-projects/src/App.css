@@ -1,0 +1,51 @@
+/* @import "tailwindcss"; */
+
+.app-container {
+  width: 500px;
+  margin: 10px auto;
+}
+
+.search-input {
+  width: 400px;
+}
+
+.results-container {
+  margin-top: 10px;
+  padding: 0 10px;
+  max-height: 500px;
+  border: solid 1px rgb(197, 193, 193);
+  overflow-y: auto;
+}
+
+.results-container p:hover {
+  background-color: aliceblue;
+  cursor: pointer;
+}
+
+.folders-container li {
+  list-style-type: none;
+}
+
+.folders-container li span {
+  cursor: pointer;
+}
+.folder-level {
+  display: flex;
+  align-items: center;
+}
+
+.star-container {
+  width: 300px;
+  height: 300px;
+}
+
+.stars {
+  font-size: 64px;
+  color: gainsboro;
+  cursor: pointer;
+}
+
+.stars.active {
+  color: gold;
+}
+
