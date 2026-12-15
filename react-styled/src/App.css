@@ -1,4 +1,8 @@
-.btn-dark-mode{
+.btn-dark-mode {
   display: flex;
   flex-direction: row-reverse;
+}
+
+.app-container {
+  border: solid thin black;
 }
