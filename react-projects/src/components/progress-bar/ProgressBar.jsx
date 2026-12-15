@@ -1,20 +1,20 @@
 const ProgressBar = ({ progress }) => {
   return (
-    <div className="progressbar-container border border-gray-300 rounded-xl h-6 overflow-hidden m-2">
+    <div className="progressbar-container">
       <div
-        className="progressbar text-right font-bold px-2"
+        className="progressbar"
+        style={{
+          backgroundColor: progress < 5 ? "#fff" : "green",
+          color: progress < 5 ? "#000" : "#fff",
+          transform: `translateX(${progress - 100}%)`,
+        }}
+        
         // style={{
         //   backgroundColor: progress < 5 ? "white" : "green",
-        //   color: progress < 5 ? "black" : "white",
+        //   color: progress < 5 ? "#000" : "#fff",
         //   width: `${progress}%`,
-        //   transition: "width 0.5s ease-in",
         // }}
 
-        style={{
-          backgroundColor: progress < 5 ? "white" : "green",
-          color: progress < 5 ? "black" : "white",
-            transform: `translateX(${progress - 100}%)`,
-        }}
         role="progressbar"
         aria-valuenow={progress}
         aria-valuemax={100}

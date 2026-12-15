@@ -1,25 +1,21 @@
 /* @import "tailwindcss"; */
 
 .app-container {
-  width: 500px;
-  margin: 10px auto;
+  width: 1200px;
+  margin: 40px auto;
 }
 
-.search-input {
-  width: 400px;
-}
-
-.results-container {
+.progressbar-container {
+  border: solid 1px rgb(210, 205, 205);
+  border-radius: 20px;
+  overflow: hidden;
   margin-top: 10px;
-  padding: 0 10px;
-  max-height: 500px;
-  border: solid 1px rgb(197, 193, 193);
-  overflow-y: auto;
 }
 
-.results-container p:hover {
-  background-color: aliceblue;
-  cursor: pointer;
+.progressbar {
+  font-weight: bolder;
+  padding: 0px 5px;
+  text-align: right;
 }
 
 .folders-container li {
@@ -29,9 +25,17 @@
 .folders-container li span {
   cursor: pointer;
 }
-.folder-level {
+
+.btn-folder {
+  margin: 5px;
+}
+
+.accordion-lists {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  border: 1px solid rgb(210, 207, 207);
+  margin-top: 10px;
+  padding: 10px;
 }
 
 .star-container {
@@ -49,3 +53,19 @@
   color: gold;
 }
 
+.search-input {
+  width: 400px;
+}
+
+.search-results-section {
+  margin-top: 10px;
+  padding: 0 10px;
+  max-height: 500px;
+  border: solid 1px rgb(197, 193, 193);
+  overflow-y: auto;
+}
+
+.search-results-section p:hover {
+  background-color: aliceblue;
+  cursor: pointer;
+}

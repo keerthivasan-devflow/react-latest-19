@@ -1,39 +1,41 @@
 import { useEffect, useState } from "react";
 
-const fetchPosts = async (setPosts) => {
-  const response = await fetch("https://jsonplaceholder.typicode.com/posts");
-  const result = await response.json();
-  setPosts(result);
-};
-
 const Accordion = () => {
   const [posts, setPosts] = useState([]);
   const [openIndex, setOpenIndex] = useState(null);
 
-  const ClickHandler = (index) => {
-    if (openIndex === index) setOpenIndex(null);
-    else setOpenIndex(index);
+  const fetchPosts = async () => {
+    const res = await fetch("https://jsonplaceholder.typicode.com/posts");
+    const data = await res.json();
+    setPosts(data);
   };
 
   useEffect(() => {
-    fetchPosts(setPosts);
+    fetchPosts();
   }, []);
 
-  console.log(posts);
+  const showContent = (postId) => {
+    if (openIndex === postId) setOpenIndex(null);
+    else setOpenIndex(postId);
+  };
 
   return (
-    <div className="m-4">
-      {posts.map((post, index) => (
-        <div className="m-4 flex flex-col border border-gray-500 w-1/2">
-          <h1
-            className="first-letter:uppercase font-semibold text-2xl"
-            onClick={() => ClickHandler(index)}
-          >
-            {post.title}
-          </h1>
-          {openIndex === index && <p>{post.body}</p>}
-        </div>
-      ))}
+    <div>
+      <h1>Test component</h1>
+      {posts.length > 0 ? (
+        <ul>
+          {posts.map((post) => (
+            <li key={post.id} className="accordion-lists">
+              <b>
+                <span onClick={() => showContent(post.id)}>{post.title}</span>
+              </b>
+              {openIndex === post.id && <span>{post.body}</span>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No items fetched yet</p>
+      )}
     </div>
   );
 };

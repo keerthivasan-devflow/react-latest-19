@@ -8,13 +8,13 @@ const AnimatedProgressBar = ({ progress }) => {
   }, [progress]);
 
   return (
-    <div className="progressbar-container border border-gray-300 rounded-xl h-6 overflow-hidden m-2">
+    <div className="progressbar-container">
       <div
-        className="progressbar text-right font-bold px-2"
+        className="progressbar"
         style={{
-          backgroundColor: animatedProgress < 5 ? "white" : "green",
-          color: animatedProgress < 5 ? "black" : "white",
-          transform: ` translateX(${animatedProgress - 100}%)`,
+          backgroundColor: animatedProgress < 5 ? "#fff" : "green",
+          color: animatedProgress < 5 ? "#000" : "#fff",
+          transform: `translateX(${animatedProgress - 100}%)`,
           transition: "0.5s ease-in",
         }}
         role="progressbar"

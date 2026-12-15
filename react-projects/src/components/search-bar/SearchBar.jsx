@@ -44,7 +44,7 @@ const SearchBar = () => {
       />
 
       {showResults && (
-        <div className="results-container">
+        <div className="search-results-section">
           {results.map((r) => (
             <p key={r.id}>{r.name}</p>
           ))}
